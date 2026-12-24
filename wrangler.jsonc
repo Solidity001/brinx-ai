@@ -1,0 +1,54 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+    "name": "girnt",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": {
+    "enabled": true
+  },
+  "queues": {
+    "producers": [
+      {
+        "binding": "COMPUTE_QUEUE",
+        "queue": "girnt-compute-jobs"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "girnt-compute-jobs",
+        "max_batch_size": 5,
+        "max_batch_timeout": 5,
+        "max_retries": 2,
+        "dead_letter_queue": "girnt-compute-dlq"
+      }
+    ]
+  },
+  "triggers": {
+    "crons": ["*/15 * * * *"]
+  },
+  "vars": {
+    "OPENAI_MODEL": "gpt-4.1-mini",
+    "OPENAI_MAX_OUTPUT_TOKENS": "2400",
+    "ALPACA_DATA_FEED": "iex",
+    "ROBINHOOD_RPC_URL": "https://rpc.testnet.chain.robinhood.com",
+    "ROBINHOOD_MAINNET_RPC_URL": "https://rpc.mainnet.chain.robinhood.com",
+    "ROBINHOOD_CHAIN_ID": "46630",
+    "USDG_CONTRACT_ADDRESS": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+    "PAYMENT_CONTRACT_ADDRESS": "",
+    "TREASURY_WALLET_ADDRESS": "",
+    "GPU_ENABLED": "false",
+    "GPU_POOL_ENABLED": "false",
+    "PAYMENTS_ENABLED": "false",
+    "MAINNET_PAYMENTS_ENABLED": "false",
+    "AGENT_API_ENABLED": "true",
+    "MARKETPLACE_ENABLED": "false",
+    "DEMO_MODE": "false"
+  }
+}

@@ -1,0 +1,366 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Lighter weight scale: semibold and bold are intentionally softened across the product. */
+  --font-weight-semibold: 500;
+  --font-weight-bold: 600;
+
+  --color-ocean: #061525;
+  --color-midnight: #102b50;
+  --color-cobalt: #2449f5;
+  --color-glacier: #91d5ff;
+  --color-frost: #f4f8ff;
+  --color-ink: #10172b;
+  --color-slate: #657187;
+  --color-line: #d8deeb;
+  --color-hair: #e7ebf3;
+  --color-mist: #c4e4f9;
+
+  --animate-marquee: g-marquee 60s linear infinite;
+  --animate-drift: g-drift 6s ease-in-out infinite;
+}
+
+@layer base {
+  :root {
+    --color-deep-ocean: #061525;
+    --color-midnight-blue: #102b50;
+    --color-glacier: #91d5ff;
+    --color-app-bg: #f5f7fc;
+    --color-surface: #ffffff;
+    --color-text-primary: #10172b;
+    --color-text-secondary: #657187;
+    --color-border: #d8deeb;
+    --color-muted-blue: #c4e4f9;
+    --color-positive: #16a34a;
+    --color-negative: #dc2626;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    color: #10172b;
+    background-color: #f5f7fc;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Girnt never renders italic type. */
+  em,
+  i,
+  cite,
+  dfn,
+  var,
+  address {
+    font-style: normal;
+  }
+
+  code,
+  pre,
+  .font-mono,
+  .tabular-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  *:focus-visible {
+    outline: 1.5px solid #2449f5;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: rgba(36, 73, 245, 0.16);
+  }
+}
+
+/* Fine dotted texture for dark atmospheric surfaces. */
+.girnt-grain {
+  background-image: radial-gradient(rgba(145, 213, 255, 0.05) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Architectural column rules used behind light editorial sections. */
+.g-columns {
+  background-image: linear-gradient(to right, rgba(16, 23, 43, 0.045) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
+}
+
+.g-columns-dark {
+  background-image: linear-gradient(to right, rgba(145, 213, 255, 0.035) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
+}
+
+/* Soft glacier light used on light surfaces instead of heavy fills. */
+.g-glow-right {
+  background:
+    radial-gradient(60% 70% at 100% 40%, rgba(145, 213, 255, 0.32), transparent 70%),
+    radial-gradient(40% 50% at 85% 100%, rgba(36, 73, 245, 0.08), transparent 70%);
+}
+
+.g-glow-beam {
+  background:
+    radial-gradient(70% 120% at 100% 50%, rgba(145, 213, 255, 0.45), transparent 60%),
+    linear-gradient(90deg, transparent 30%, rgba(196, 228, 249, 0.35) 70%, rgba(244, 248, 255, 0.2));
+}
+
+/* Thin range input matching the hairline language. */
+.g-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+.g-range::-webkit-slider-runnable-track {
+  height: 1px;
+  background: #c9d2e3;
+}
+.g-range::-moz-range-track {
+  height: 1px;
+  background: #c9d2e3;
+}
+.g-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -5px;
+  border-radius: 2px;
+  background: #2449f5;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #2449f5;
+}
+.g-range::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: #2449f5;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #2449f5;
+}
+
+/* Underlined form field for editorial forms. */
+.g-field {
+  width: 100%;
+  height: 40px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #d8deeb;
+  padding: 0;
+  font-size: 15px;
+  color: #10172b;
+  transition: border-color 160ms ease;
+}
+.g-field:focus {
+  outline: none;
+  border-bottom-color: #2449f5;
+}
+
+/* Scroll reveal, disabled automatically for reduced motion. */
+.g-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.g-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes g-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes g-drift {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes g-travel {
+  from {
+    left: 0%;
+  }
+  to {
+    left: 100%;
+  }
+}
+
+.g-travel {
+  animation: g-travel 5.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+/* Hero entrance choreography. Delays are set inline per element. */
+@keyframes g-rise {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes g-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes g-rule-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.g-mask {
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.g-rise {
+  animation: g-rise 1.25s cubic-bezier(0.16, 0.84, 0.18, 1) both;
+}
+
+.g-fade-up {
+  animation: g-fade-up 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.g-rule-in {
+  transform-origin: left center;
+  animation: g-rule-in 1.1s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+.g-ca-bar {
+  position: relative;
+  z-index: 40;
+  background: #040d18;
+  color: #c4e4f9;
+  border-bottom: 1px solid rgba(145, 213, 255, 0.18);
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+.g-ca-bar-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 6px 20px;
+  min-height: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+@media (min-width: 640px) {
+  .g-ca-bar-inner {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+.g-ca-left,
+.g-ca-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.g-ca-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #7ee2a8;
+  display: inline-block;
+}
+
+.g-ca-addr {
+  color: #f4f8ff;
+  user-select: all;
+  word-break: break-all;
+}
+
+.g-ca-copy {
+  padding: 3px 9px;
+  border-radius: 3px;
+  background: rgba(244, 248, 255, 0.1);
+  border: 1px solid rgba(145, 213, 255, 0.22);
+  color: #f4f8ff;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.g-ca-copy:hover {
+  background: rgba(244, 248, 255, 0.18);
+}
+
+.g-ca-buy {
+  padding: 4px 11px;
+  border-radius: 3px;
+  background: #2449f5;
+  color: #f4f8ff;
+  font-size: 11px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.g-ca-buy:hover {
+  background: #3557ff;
+}
+
+.g-ca-exp {
+  color: #91d5ff;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.g-ca-exp:hover {
+  color: #f4f8ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .g-reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .g-rise,
+  .g-fade-up,
+  .g-rule-in {
+    animation-delay: 0s !important;
+  }
+}

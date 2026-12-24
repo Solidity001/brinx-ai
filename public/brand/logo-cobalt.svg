@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill="none">
+  <g fill="#2449F5">
+    <!-- Angular geometric emblem - overlapping diamond cross -->
+    <polygon points="500,0 1000,500 500,1000 0,500" />
+    <rect x="250" y="250" width="500" height="500" />
+  </g>
+</svg>

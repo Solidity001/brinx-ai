@@ -1,0 +1,5 @@
+runpod>=1.7.0
+numpy>=1.26.0
+cupy-cuda12x>=13.0.0
+numba>=0.60.0
+torch>=2.4.0
