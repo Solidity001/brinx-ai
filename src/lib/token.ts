@@ -160,9 +160,14 @@ export function isValidTokenCa(value: string | null | undefined): value is strin
 }
 
 export function getActiveTokenCa(): string {
-  // Only return a valid configured BRNX address from window global
-  // Never fall back to any hardcoded default
-  // window.__GIRNT_TOKEN__ is populated by the brinx-token-config script at BRNX launch
+  // Primary source: VITE_TOKEN_CA environment variable (configured at build time)
+  // Secondary source: window.__GIRNT_TOKEN__?.ca (populated by brinx-token-config script at launch)
+  // Never fall back to any hardcoded default; invalid values yield the
+  // unconfigured "Launching soon" state rather than a broken address.
+  const envCandidate = import.meta.env.VITE_TOKEN_CA?.trim() ?? "";
+  if (isValidTokenCa(envCandidate)) {
+    return envCandidate;
+  }
   if (typeof window !== "undefined" && isValidTokenCa(window.__GIRNT_TOKEN__?.ca)) {
     return window.__GIRNT_TOKEN__!.ca!.trim();
   }
